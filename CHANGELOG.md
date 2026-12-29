@@ -4,6 +4,12 @@ All notable changes to KnowledgeReduce are documented in this file.
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-28
+
+### Added & Changed
+- **GitHub Linguist Python Classification (`.gitattributes`)**: Marked `legacy/**` (`linguist-vendored`), `notebooks/*.ipynb` and `docs/paper/**` (`linguist-documentation`), and `benchmarks/datasets/**` (`linguist-generated`) so GitHub classifies `KnowledgeReduce` accurately as **Python** rather than **Jupyter Notebook**.
+- **BeliefAudit v0.4.0 Shard Overlay & Adjudication Verification**: Added `examples/04_beliefaudit_shard_overlay.py` and `tests/unit/test_beliefaudit_shard_compat.py` verifying end-to-end `import_layer_json`, `import_layer_sharded`, `IntegrityValidator`, `DuckDBParquetStore` SQL pushdown, `StackManager`, and `adjudicate_conflicts` compatibility with `BeliefAudit v0.4.0` belief and overlay shards, hardened Windows `%TEMP%` URI redaction in `benchmarks/multisource_stack_benchmark.py` and unprivileged symlink handling in `tests/unit/test_ingest.py`, and bumped SemVer to `1.6.2`.
+
 ## [1.6.1] - 2026-11-26
 
 ### Fixed

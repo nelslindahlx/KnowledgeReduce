@@ -1,0 +1,5 @@
+# Ensure GitHub Linguist classifies KnowledgeReduce accurately as Python
+legacy/** linguist-vendored
+notebooks/*.ipynb linguist-documentation
+benchmarks/datasets/** linguist-generated
+docs/paper/** linguist-documentation
