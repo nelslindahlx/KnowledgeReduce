@@ -282,7 +282,9 @@ def evaluate_multisource_stack() -> MultiSourceStackResult:
                     if ctx.conflicts:
                         disputed_surfaced += 1
 
-            markdown_brief = render_layer_markdown(stacked)
+            markdown_brief = render_layer_markdown(stacked).replace(
+                docs_dir.resolve().as_uri(), "file:///benchmark/corpus"
+            )
             analytics = build_graph_analytics_payload(store, "ms-stacked", metric="pagerank")
             layers_dir = store_dir / "layers"
             embeddings_present = {

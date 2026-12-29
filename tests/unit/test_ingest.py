@@ -539,9 +539,14 @@ def test_directory_connector_globs_filtering_and_symlink_safety(
     outside_file = tmp_path / "outside.md"
     outside_file.write_text("Outside target.", encoding="utf-8")
     escape_link = corpus / "escape.md"
-    escape_link.symlink_to(outside_file)
-    with pytest.raises(PathSecurityError):
-        ingest_local_directory(corpus)
+    try:
+        escape_link.symlink_to(outside_file)
+    except OSError as exc:
+        if getattr(exc, "winerror", None) != 1314:
+            raise
+    else:
+        with pytest.raises(PathSecurityError):
+            ingest_local_directory(corpus)
 
 
 def test_markdown_frontmatter_json_safety_author_null_and_malformed_yaml(tmp_path: Path) -> None:
